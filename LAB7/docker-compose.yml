@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  controller:
+    build: .
+    container_name: controller
+    hostname: controller
+    ports:
+      - "2551:2551"
+    environment:
+      - HOSTNAME=controller
+    command: ["sdn.ControllerApp"]
+
+  switch-1:
+    build: .
+    container_name: switch-1
+    hostname: switch-1
+    environment:
+      - HOSTNAME=switch-1
+      - SWITCH_ID=switch-1
+    command: ["sdn.SwitchApp"]
+    depends_on:
+      - controller
+
+  switch-2:
+    build: .
+    container_name: switch-2
+    hostname: switch-2
+    environment:
+      - HOSTNAME=switch-2
+      - SWITCH_ID=switch-2
+    command: ["sdn.SwitchApp"]
+    depends_on:
+      - controller
